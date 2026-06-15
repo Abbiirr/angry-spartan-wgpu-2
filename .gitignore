@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Vite / Wrangler local state
+.vite/
+.wrangler/
+
+# Local tooling state
+.claude/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Playtest artifacts (Playwright screenshots / logs)
+shots/
+.playwright-mcp/
+/*.png
+/*.jpeg
+playtest-trace.json
+*.trace.json
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Env files
+.env
+.env.*
+!.env.example

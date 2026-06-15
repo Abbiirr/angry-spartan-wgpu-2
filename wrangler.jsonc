@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers Static Assets — pure static site, no Worker script.
+  // Adding a Worker handler is what would start consuming the request quota; we don't.
+  "name": "angry-spartan",
+  "compatibility_date": "2026-06-15", // set to the deploy date; bump on next deploy if desired
+  "assets": {
+    "directory": "./dist"
+  }
+}
