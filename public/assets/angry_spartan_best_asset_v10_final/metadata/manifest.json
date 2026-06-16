@@ -1,0 +1,65 @@
+{
+  "version": "v10-best-spartan-clean",
+  "base": "v8_animation_polished spartan strip",
+  "engine_contract": {
+    "file": "public/assets/img/spartan.png",
+    "size": [
+      2037,
+      134
+    ],
+    "frame": [
+      97,
+      134
+    ],
+    "frames": 21,
+    "layout": "single-row horizontal strip",
+    "drop_in": true
+  },
+  "walk_indices": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "walk_metrics": {
+    "avg_alpha_iou": 0.7098406767568161,
+    "changed_pixel_ratio_avg": 0.29015932324318394,
+    "centers": [
+      [
+        46.6062091503268,
+        91.70710784313725
+      ],
+      [
+        46.813371616078754,
+        90.20385561936013
+      ],
+      [
+        47.15488215488215,
+        91.45791245791246
+      ],
+      [
+        46.994762288477034,
+        91.73086220789686
+      ],
+      [
+        45.57419083648592,
+        90.90584279108869
+      ]
+    ]
+  },
+  "changes": [
+    "single-row drop-in replacement preserved",
+    "5-frame walk given upper-equipment/head/cape micro-motion",
+    "hue-shifted material ramps",
+    "upper-left rim light and lower-right silhouette shadow",
+    "shield boss/rim detail",
+    "blade bevel highlights",
+    "kilt folds and material texture",
+    "hard-edge pixel art; no interpolation rescale"
+  ],
+  "preview_note": "bob GIF is preview-only; do not bake bob into the sheet unless desired.",
+  "aa_percent": 0.0,
+  "opaque_palette_colors": 23,
+  "pack_contents": "full pack with best-pass spartan plus existing v8/v10 support assets"
+}
