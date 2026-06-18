@@ -3,6 +3,7 @@ import { InputManager } from './core/InputManager';
 import { AudioManager } from './core/AudioManager';
 import { SceneManager } from './core/SceneManager';
 import { SaveSystem } from './systems/SaveSystem';
+import { InvariantCollector } from './systems/InvariantCollector';
 import type { GameServices } from './core/types';
 import { PHYSICS, IS_DEV } from './config/GameConfig';
 import { BootScene } from './scenes/BootScene';
@@ -17,8 +18,9 @@ async function main(): Promise<void> {
   const audio = new AudioManager();
   const scenes = new SceneManager(app);
   const save = new SaveSystem();
+  const invariants = new InvariantCollector();
 
-  const services: GameServices = { app, input, audio, scenes, save };
+  const services: GameServices = { app, input, audio, scenes, save, invariants };
   scenes.bind(services);
 
   // Unlock + register audio on first user gesture (autoplay policy).
@@ -45,6 +47,14 @@ async function main(): Promise<void> {
       },
       get state() {
         return scenes.active?.debugState() ?? {};
+      },
+      get invariants() {
+        // Drain on read — each violation is delivered once.
+        return invariants.snapshot();
+      },
+      get invariantCounts() {
+        // Cumulative counts since boot (so the harness can also see totals).
+        return invariants.counts_();
       },
       services,
     };

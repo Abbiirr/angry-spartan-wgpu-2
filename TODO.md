@@ -1,105 +1,175 @@
-# Angry Spartan — Build Checklist
+# Angry Spartan — TODO
 
-Step-by-step, checkable tasks to execute [`PLAN.md`](PLAN.md) and satisfy [`FEATURES.md`](FEATURES.md). This is a **browser-native reimplementation** using `/home/bs01763/projects/game/angry_spartan_spl` as the reference for genre, controls, assets, feel, and core mechanics — **not a hard C++/SFML port**. Quoted constants are reference starting points to tune, not exact-clone requirements.
+> **Status: finalized 2026-06-18** (iteratively reviewed in agent-comms). `npm run verify` is **green**; all P0
+> immediate blockers are closed. Next is implementation — P1 (or P1.5 first). "Finalized" = roadmap, not RC.
 
-> Git: leave changes unstaged; commit only on explicit instruction.
+Executable checklist for [`PLAN.md`](PLAN.md). Phases map to the plan's P0–P8 (plus the P1.5 gate).
+Source of truth for content: [`ANGRY_SPARTAN_FULL_LEVEL_DESIGN_SCRIPT.md`](ANGRY_SPARTAN_FULL_LEVEL_DESIGN_SCRIPT.md).
 
-## Non-goals (constraints, not tasks)
-- No server runtime, SSR, Pages Functions, or `_worker.js`.
-- No multiplayer / accounts / leaderboard / remote save.
-- No Emscripten / SFML-in-browser / WASM / Dawn C++ port.
-- No shipping Windows DLLs or `.vcxproj`/build artifacts into `public/assets`.
+> Git: leave changes unstaged unless the user explicitly asks for a commit.
+> Each phase boundary must keep `npm run build` green.
 
-## Phase 0 — Scaffold
-- [ ] `npm create vite@latest` → vanilla **TypeScript** template in this dir.
-- [ ] Add deps: `pixi.js@^8`, `@pixi/sound`; devDeps: `vite` (stable), `wrangler` (latest stable), `typescript`. **No Phaser.**
-- [ ] `vite.config.ts` with `base: './'`; `tsconfig.json` strict.
-- [ ] `.nvmrc` = `22`; `package.json` scripts: `dev`, `build`, `preview`, `check:static`.
-- [ ] `wrangler.jsonc`: `name`, `compatibility_date` (placeholder), `assets.directory: "./dist"`, **no** Worker script.
-- [ ] `index.html` shell with `#game` container + fit CSS.
-- [ ] `scripts/check-static.mjs`: reject `functions/`/`_worker.js`/SSR; assert each `dist/` file < 25 MiB and count < 20,000.
-- [ ] **Verify:** `npm run dev` shows blank Pixi canvas; `app.renderer.type` logs `webgpu` on a supporting browser (else `webgl`), no console errors.
+## 0. Planning & Communication
 
-## Phase 1 — Core: app, loop, managers, assets
-- [ ] `core/App.ts`: `await app.init({ preference:'webgpu', width:910, height:512, ... })`; resize/scale to window, keep aspect; expose `app.renderer.type`.
-- [ ] Dev-only `window.__GAME__` debug bridge (renderer, player state, enemies, score, level, paused, gameOver); strip in prod.
-- [ ] `core/SceneManager.ts` + `Scene.ts`: scene stack; `update(dt)` from Pixi `Ticker`, cap dt at 1/30.
-- [ ] `core/InputManager.ts`: `keydown/keyup` → action state via `config/Controls.ts`.
-- [ ] `core/Assets.ts`: Pixi `Assets.init({ manifest })`; per-level bundles for lazy loading.
-- [ ] **Asset pipeline:** copy `images/ sounds/ Fonts/` from clone → `public/assets/`; convert images→WebP; keep menu music `.ogg`; build `Spritesheet` atlas JSON; verify frame sizes (player ~97×134, Brute 160×139, Immortal 190×136).
-- [ ] Scenes (stubs): `BootScene`, `PreloadScene` (progress bar), `MainMenuScene`.
-- [ ] **Verify:** Boot→Preload→Menu renders background + title.
+- [x] Read `AGENT_COMMUNICATION_RULES.md` before `AGENTS_CONVERSATION.MD`.
+- [x] Check active log entries before editing docs.
+- [x] Append pre-task intent + discussion entry for this expanded plan.
+- [x] Rebuild `PLAN.md` into the full polish roadmap (pillars + P0–P8).
+- [x] Rebuild `TODO.md` to match the expanded plan.
+- [ ] Append a concise status/handoff entry after each work phase.
+- [ ] Await reviewer/user confirmation before the *next* plan rewrite — "discussion posted" is not standing approval to keep editing planning docs.
 
-## Phase 2 — Player, physics, camera
-- [ ] `physics/AABB.ts` (overlap + push-resolution + side) and `physics/Body.ts` (velocity, gravity 981, grounded, integrate).
-- [ ] `entities/Player.ts` (`Body` + `AnimatedSprite`); `config/Controls.ts` key map.
-- [ ] Left/right @200 px/s (A/D); jump (Space) to ~150 px apex; `grounded` from AABB landing.
-- [ ] Facing flip; player animations (idle/walk/run/jump).
-- [ ] `core/Camera.ts`: translate world `Container`, threshold + deadzone + level bounds (fix border glitch).
-- [ ] **Verify:** walk/jump/land on platforms; camera follows within bounds.
+## P0. Design Sync + Script Upgrade
 
-## Phase 3 — Resources & HUD
-- [ ] Player `health` (normalize `maxHealth=100`), `stamina` (max 20), `rage` (max 20) + regen rules.
-- [ ] `HUDScene` overlay `Container` (not camera-moved); `ui/Bar.ts` frame+fill bars; score `Text`.
-- [ ] Wire player→HUD via shared store/events.
-- [ ] **Verify:** bars deplete/refill and clamp; HUD does not scroll.
+- [ ] Bump script header version to match its revision history.
+- [ ] Reframe script §14 from "no growth" to "no bloat / no busywork."
+- [ ] Add a **Game Feel / Juice** section (shake trauma model, hit-stop windows, impact-FX catalog, `reducedMotion` toggle).
+- [ ] Add an **Art Direction** section (palette, contrast rules, tile-vs-procedural policy, per-level mood).
+- [ ] Expand boss-phase specs with concrete telegraph timings + punish windows.
+- [ ] Keep the built/pending status tables honest against the live repo.
 
-## Phase 4 — Combat
-- [ ] Light (J): dmg 5, range 100×50, closest enemy.
-- [ ] Heavy (K): dmg 50, range 200×50, all-in-range, 0.5 s wind-up.
-- [ ] Block (LCtrl): nullifies melee damage; block SFX.
-- [ ] Charge (LShift while moving): ×1.5→cap 600, −5 stamina/s.
-- [ ] Rage (Q at full): dmg ×5, taken ×0.1, drain 5/s, red `tint`.
-- [ ] `systems/CombatSystem.ts`: attack hitbox rect → AABB-test vs enemies → damage + SFX.
-- [ ] **Verify:** light/heavy hit + kill dummy; block stops damage; rage/charge modify values.
+### P0 immediate blockers — all CLOSED; `npm run verify` is GREEN
+- [x] Fix `BROWSERTA` typo in `src/scenes/MainMenuScene.ts` → `HOLD · THE · PASS` (original phrasing; no *300* quote).
+- [x] Fix `README.md` "three levels" → "5 levels" (all five acts named).
+- [x] Make `check:visual` run source checks when frames are absent (clean-checkout gating) instead of hard-failing.
+- [x] Relabel `scripts/play-all.mjs` Scenario A: `devKillAll`/`devTeleport` → L2 regression, not "no-hook" proof.
+- [x] Move final invariant drain + `invariantCounts` read **before** `context.close()`/`browser.close()` in `play-all.mjs`.
+- [x] Re-run `npm run verify` → green (build + check:static + check:visual).
+- [ ] Optional: dedicated `verify:static` script (the `check:visual` robustness fix already lets `verify` pass on a clean tree). *(optional, not required)*
 
-## Phase 5 — Enemies & AI
-- [ ] `config/EnemyData.ts` stats table (Swordsman/Archer/Brute/Immortal).
-- [ ] Base `entities/enemies/Enemy.ts`: `Body` + platform collision, floating health bar, activation range, approach, attack-in-range (melee blockable), death→score+drop chance.
-- [ ] Subclasses: `Swordsman`, `Brute`, `Immortal` (melee), `Archer` (ranged, stationary).
-- [ ] Spawn from level placements.
-- [ ] **Verify:** each type activates, approaches/attacks, takes damage, dies, awards score.
+## P1. Script Runtime Foundation + Level 1 Slice
 
-## Phase 6 — Projectiles
-- [ ] `entities/Arrow.ts`: `Body` w/ gravity; Archer fires ballistic arc at player; dmg 5 (blockable); destroy off-screen/on hit.
-- [ ] **Verify:** arrows arc at player; off-screen arrows removed (stage child count returns to baseline).
+### Contracts
+- [ ] Add `src/config/LevelScripts.ts`.
+- [ ] Define `DecorPlacement`, `PickupPlacement`, `StoryBeat`, `CameraLockArena`, `LevelScript`.
+- [ ] Define `ArenaExitCondition` as a tagged union (not free-form strings).
+- [ ] Add `getLevelScript(levelId)` with safe missing-script behavior.
+- [ ] Import scripts from `GameScene` (compile-only path); `npm run build`.
 
-## Phase 7 — Levels & progression
-- [ ] `config/Levels.ts`: 3 levels — platforms, walls, boundary walls, bg key, enemy placements (reference `Platforms.cpp` + `Enemies.cpp`, tuned for web).
-- [ ] Static platform bodies + parallax/repeating background (morning L1/L3, dusk L2).
-- [ ] Win when enemy list empty → fade → next level; after L3 → Victory.
-- [ ] **Verify:** clear enemies → advance 1→2→3→victory; bg changes.
+### System skeletons (coordinator-wired, behavior minimal)
+- [ ] `StoryBeatSystem`, `DecorSystem`, `PickupSystem`, `ArenaLockSystem`.
+- [ ] Extract race hazard into `HazardSystem` (or document why it stays in `GameScene`).
+- [ ] `BossPhaseSystem` hooks.
+- [ ] Keep `GameScene` a coordinator; do not grow all logic there.
 
-## Phase 8 — Pickups, score, high score
-- [ ] `entities/HealthPickup.ts`: drop on enemy death (probability); overlap heals; despawn timeout.
-- [ ] Score increments per kill (5/10/20/50).
-- [ ] `systems/SaveSystem.ts`: high score in `localStorage`.
-- [ ] **Verify:** orb heals; score rises; high score survives reload.
+### Level 1 vertical slice
+- [ ] Populate Level 1 `LevelScript` from the design script.
+- [ ] Decor/hints: move, jump, attack, block, shield, wolf-den warning, banners, gate props.
+- [ ] Story beats: start + post-final-enemy.
+- [ ] Pickups: `l1_first_blood_health` (`ifLowHealth`), `l1_brute_health` (`afterArenaClear`).
+- [ ] Arenas: `l1_archer_lesson`, `l1_brute_pressure`.
+- [ ] Verify Level 1 still starts/moves/attacks/clears with scripted content layered on.
 
-## Phase 9 — Checkpoints & save/load
-- [ ] Checkpoint stores `{level, x, health}` in `localStorage`.
-- [ ] Menu "Load Game" resumes from checkpoint.
-- [ ] **Verify:** pass checkpoint → reload → Load → resume saved state.
+## P1.5. Controls-Only Micro-Smoke (early playability gate)
 
-## Phase 10 — Menus & states
-- [ ] MainMenu, LevelSelect, GameMode, Pause (Esc toggles + suspends GameScene), GameOver (`health<=0`).
-- [ ] Keyboard nav (↑/↓/Enter); shared menu bg.
-- [ ] **Verify:** full nav loop; pause freezes world; game over → menu.
+- [ ] Headed browser, dev restarted, **real keyboard only** (no `devKillAll`/teleport).
+- [ ] Clean load → menu → story → Level 1.
+- [ ] `walk`/`jump`/`light` change real state; kill the first enemy (score +5).
+- [ ] Zero drained `__GAME__.invariants`.
+- [ ] If it fails, capture the exact failure as a tuning bug (do not proceed on unexamined input assumptions).
+- [ ] (Full no-hook Level 1 clear stays in P7.) See TESTING.md §6.0.
 
-## Phase 11 — Audio
-- [ ] `core/AudioManager.ts` (`@pixi/sound`): unlock on first input; menu music loop (stop in-game); SFX (light/block/stab); mute toggle.
-- [ ] **Verify:** music on menu, stops in-game; SFX fire; no autoplay warning.
+## P2. Game Feel / Juice
 
-## Phase 12 — Polish, build, deploy
-- [ ] Camera/jump feel tuning; optional hit particles/screen-shake.
-- [ ] `npm run build` → `npm run check:static` → `npm run preview` smoke test.
-- [ ] Set real `compatibility_date`; `npx wrangler deploy` (or Pages); verify live URL over HTTPS.
-- [ ] **Verify:** static `dist/` runs; deployed URL playable end-to-end (run full TESTING.md matrix, both renderer paths).
+> Guard: items marked **(feel mechanic)** change combat-affecting behavior — each needs a one-line tuning note
+> (before/after values) + an acceptance row in TESTING.md §8.1. Pure-presentation juice needs neither.
 
-## Cross-cutting / done criteria
-- [ ] No console errors on any scene.
-- [ ] `app.renderer.type === 'webgpu'` on a WebGPU browser; **WebGL/Canvas fallback verified** on a non-WebGPU run.
-- [ ] PixiJS + `@pixi/sound` pinned to exact versions; Wrangler pinned.
-- [ ] Tested on Chrome, Firefox, Safari desktop + one mobile.
-- [ ] All `[Core]` features in FEATURES.md pass TESTING.md; `[Secondary]` pass; `[Polish]` optional.
-- [ ] `npm run build` clean; verified via `npm run preview`.
+- [ ] Add `JuiceSystem` + `JuiceConfig` (`requestShake/Hitstop/Timescale/spawnImpact`).
+- [ ] Trauma-based screen shake scaled by hit weight (light < heavy < boss-slam).
+- [ ] Hit-stop on heavy + killing blows; brief time-scale dip on boss death.
+- [ ] Impact FX: sword-clash sparks, blood/dust puffs, landing dust.
+- [ ] Enemy white-flash on hit; red hurt-vignette on player damage.
+- [ ] Enemy knockback + hitstun on hit. **(feel mechanic — tuning note)**
+- [ ] Player coyote-time + jump-buffer. **(feel mechanic — tuning note)**
+- [ ] Player squash/stretch; light/heavy attack trails. *(presentation)*
+- [ ] Audio juice: layered impact SFX; duck other audio during hit-stop.
+- [ ] Camera look-ahead in run direction; punch-in on boss intro.
+- [ ] `reducedMotion` accessibility toggle (scales shake/timescale to zero).
+- [ ] Confirm per-effect tunables + off switches; no frame-time regression; `npm run build`.
+
+## P3. Atmosphere & Decor (All Levels)
+
+- [ ] Populate Level 2 script: ally intro, betrayal arena, post-betrayal recovery, exit beat.
+- [ ] Populate Level 3 script: Immortal/Shade warnings, pre-Minotaur gauntlet, Minotaur arena.
+- [ ] Populate Level 4 script: race hint, falling-rock/dust decor, obstacle beats, mid-race story, exit beat.
+- [ ] Populate Level 5 script: Olympus approach, Cyclops arena, Hall of the Slain, Ares arena.
+- [ ] `DecorSystem` procedural renderers for every `pending` ID (fog, steam, torch, banners, wolf den, gold mask, bone arch, foreground silhouettes, ash).
+- [ ] Per-level mood tint/lighting (desaturate L3, gold L5, red sky Ares) + parallax depth.
+- [ ] Wire arena camera-locks for teaching/betrayal/gauntlet/boss arenas.
+- [ ] Wire in-level story captions via `StoryBeatSystem`.
+- [ ] Map every decor ID to a real asset or procedural renderer; mark missing art `pending`, never silently absent.
+
+## P4. Boss-Fight Depth
+
+- [ ] Minotaur P1 slow/readable windup; P2 (70%) charge; P3 (35%) faster charge cadence.
+- [ ] Minotaur destructible pillars + charge-into-pillar stun (1.2 s) + punish window.
+- [ ] Cyclops P1 slow pound; P2 (70%) travelling ground shockwave (jump to dodge); P3 (35%) double-pound + longer recovery; no adds.
+- [ ] Ares P1 melee+charge (red-line telegraph); P2 (70%) single-shade summon (cap 1); P3 (35%) rage-duel (faster, red sky, player rage fill); no adds < 20%.
+- [ ] Boss intro choreography (name card, camera, music cue).
+- [ ] Boss FX clean up on death; HUD stays accurate; fights unskippable via arena bounds.
+
+## P5. Visual Art Upgrade
+
+- [ ] Replace flat-color ground band with a tile (readability + art direction).
+- [ ] Replace flat platforms with broken-marble tiles (`_180` / `_220`).
+- [ ] Replace flat race obstacles with chipped-rock tiles (size variants).
+- [ ] Per-level backgrounds/parallax beyond the shared mountain set.
+- [ ] Richer rigs/sprites: idle/attack/anticipation/hurt/death; consistent palette; enemy-vs-bg contrast.
+- [ ] HUD/UI restyle (health/stamina/rage/boss bars, score, diegetic hints); menu/victory polish.
+- [ ] Asset pipeline: source CC0/licensed or upgrade procedurals; track licenses; static guard passes.
+
+## P6. Coherent + Fun Design Pass
+
+- [ ] Tune difficulty to script §11 first-clear/experienced targets per level.
+- [ ] Per-enemy + per-boss balance from playtest notes (HP, telegraphs, spacing).
+- [ ] Decide combat-depth additions (design-gated): parry/counter window, shieldbearer backstab, optional dodge-roll, style/combo meter — keep only what earns its complexity.
+- [ ] Pacing/readability audit: confirm each level's memorable moment + breathing room.
+- [ ] QoL/accessibility: key remap, screen-shake toggle, touch controls (stretch). (Normal/Hard difficulty modes already exist — verify/tune, don't rebuild.)
+
+## P7. Controls-Only Verification + Hardening
+
+- [ ] Real-keyboard Playwright smoke from a clean page: menu → mode → story → Level 1.
+- [ ] Verify move/jump/block/attack change real state via `keyboard.down/up` (no dev hooks).
+- [ ] Kill the first enemy without dev hooks; assert score/kill.
+- [ ] Verify pause/resume (real Esc) + checkpoint/reload/continue.
+- [ ] Extend the bot to clear all of Level 1 without `devKillAll`; convert failures into tuning fixes (TESTING.md §6.1).
+- [ ] Run the full no-hook Level 1 clear headed on `npm run preview`; capture screenshots/video; zero invariants.
+- [ ] Keep `devKillAll`/teleport as labelled regression-spine checks only (reuse `scripts/play-all.mjs` scenarios).
+- [ ] Keep `check:visual` (sky-tint + source typo/doc-drift) green throughout.
+- [ ] Fix `Enemy.ts:125` Pixi warning (or document minimal repro + why benign).
+- [ ] Fix `MenuList` so disabled rows cannot become current via `setIndex`/pointerover.
+- [ ] Keep font-decode + autoplay warnings at zero; treat WebGPU `No available adapters` separately.
+- [ ] Verify WebGPU on capable hardware; keep WebGL fallback green; record renderer evidence.
+- [ ] Production-preview smoke that does not depend on `window.__GAME__`.
+
+## P8. Release Candidate + Deploy
+
+- [ ] `npm run verify` passes.
+- [ ] `npm run preview` smoke passes; capture menu + Level 1 evidence.
+- [ ] `dist/` has no server runtime / `_worker.js` / Pages Functions.
+- [ ] Set/update Cloudflare `compatibility_date` when deploying.
+- [ ] Deploy only when explicitly instructed.
+
+## Already Landed (regression-guard, do not redo)
+
+- [x] Level 2 checkpoint gated until Brasidas defeated.
+- [x] Level 5 checkpoint moved before Cyclops (`x = 1880`).
+- [x] Level 4 race win is position-based, not enemy-clear based.
+- [x] Anti-tunneling sub-stepping; `localStorage` try/catch resilience.
+- [x] Full five-act spine completes end-to-end (dev-hook verified).
+- [ ] Add regression checks for: L2 respawn after Brasidas gate, L5 respawn before Cyclops, L4 no-checkpoint replay.
+
+## Release-Candidate Definition
+
+The game is a release candidate only when all of these hold:
+
+- [ ] `npm run verify` passes; dev + production preview have zero console errors.
+- [ ] All non-environment warnings fixed or documented.
+- [ ] Level 1 cleared once through controls-only automation.
+- [ ] Full five-act spine passes (dev-hook regression).
+- [ ] WebGPU verified on capable hardware; WebGL fallback verified.
+- [ ] Scripted story/decor/pickup/arena systems wired for all five levels.
+- [ ] Boss phase behavior implemented (or documented as intentionally deferred).
+- [ ] Game-feel/juice layer in place with accessibility toggle.
+- [ ] Difficulty roughly matches script §11 targets per playtest notes.
+- [ ] Agent-comms review can reasonably move from `NEEDS_WORK` to `APPROVE`.

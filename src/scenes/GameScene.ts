@@ -39,6 +39,7 @@ export class GameScene extends Scene {
   private enemies: Enemy[] = [];
   private allies: Ally[] = [];
   private betrayed = false;
+  private brasidasDefeated = false; // set when the betrayer boss dies; gates the L2 checkpoint
   private arrows: Arrow[] = [];
   private pickups: HealthPickup[] = [];
   private camera!: Camera;
@@ -260,6 +261,7 @@ export class GameScene extends Scene {
         this.score += e.scoreValue;
         this.particles.burst(e.body.centerX, e.body.centerY, 0xc0392b, 16);
         this.camera.shake(5, 0.2);
+        if (e.type === 'brasidas') this.brasidasDefeated = true;
         if (Math.random() < PICKUP.dropChance) {
           const orb = new HealthPickup(e.body.centerX, this.level.groundY - 24);
           this.world.addChild(orb.view);
@@ -335,8 +337,13 @@ export class GameScene extends Scene {
     this.hud.setBoss(boss ? boss.displayName : null, boss ? boss.health / boss.maxHealth : 0);
 
     // Checkpoint.
+    // Level 2 (Dusk March) must not save until Brasidas is defeated; otherwise the
+    // player can respawn inside / past the betrayal sequence. See script §Special
+    // Rule: Brasidas Ally.
+    const l2BrasidasGate = this.level.id !== 2 || this.brasidasDefeated;
     if (
       !this.checkpointSaved &&
+      l2BrasidasGate &&
       this.player.body.centerX >= this.level.checkpointX &&
       this.outcome === 'play'
     ) {

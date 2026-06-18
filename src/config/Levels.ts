@@ -185,7 +185,7 @@ export const LEVELS: LevelData[] = [
     width: 4400,
     groundY: GROUND_Y,
     playerStartX: 80,
-    checkpointX: 2100,
+    checkpointX: 1880, // moved from 2100: 2100 sits inside the Cyclops arena and traps the player inside boss damage on respawn (see script §Checkpoint Warning)
     platforms: [
       { x: 520, y: 340, w: 180, h: 24 },
       { x: 900, y: 300, w: 160, h: 24 },

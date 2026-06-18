@@ -222,6 +222,31 @@ export class Player {
 
   private syncView(): void {
     this.view.position.set(Math.round(this.body.centerX), Math.round(this.body.bottom));
+    this.checkInvariants();
+  }
+
+  /**
+   * Runtime invariant: the player sprite's visible bottom should be on the
+   * ground line. Records a violation if the sprite is floating or sunk.
+   * Reaches the InvariantCollector through the `window.__GAME__` debug bridge.
+   */
+  private checkInvariants(): void {
+    const w = window as unknown as {
+      __GAME__?: { services?: { invariants?: { record: (r: string, d: string) => void } } };
+    };
+    const invCol = w.__GAME__?.services?.invariants;
+    if (!invCol) return;
+    // Use the body height as the rig bottom reference; this is the
+    // authoritative collision height the player was constructed with.
+    const rigBottom = this.view.y + this.body.h;
+    const groundY = this.body.bottom;
+    const delta = rigBottom - groundY;
+    if (Math.abs(delta) > 6) {
+      invCol.record(
+        'PLAYER-GROUND-ANCHOR',
+        `viewY=${this.view.y | 0} rigBottom=${rigBottom | 0} groundY=${groundY | 0} delta=${delta | 0}`
+      );
+    }
   }
 
   private startAttack(type: 'light' | 'heavy'): void {

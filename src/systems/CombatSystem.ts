@@ -48,6 +48,19 @@ export class CombatSystem {
         blocked.push({ enemy: e, x: e.body.centerX, y: e.body.centerY });
         continue;
       }
+      // Invariant: an attack can only land on enemies within the swing's rect.
+      // Catch any leak where the rect is bypassed (e.g. via a global event).
+      const dx = Math.abs(e.body.centerX - playerCenterX);
+      const reach = landing.type === 'light' ? 100 : 200;
+      if (dx > reach * 1.2) {
+        const inv = (window as unknown as {
+          __GAME__?: { services?: { invariants?: { record: (r: string, d: string) => void } } };
+        }).__GAME__?.services?.invariants;
+        inv?.record(
+          'HIT-RANGE',
+          `${landing.type} hit ${e.type} at dx=${dx | 0} (reach=${reach})`
+        );
+      }
       e.takeDamage(landing.damage);
       hits.push({ enemy: e, x: e.body.centerX, y: e.body.centerY });
     }

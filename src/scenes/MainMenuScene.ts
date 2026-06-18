@@ -23,7 +23,7 @@ export class MainMenuScene extends Scene {
     this.view.addChild(title);
 
     const subtitle = new Text({
-      text: 'THIS · IS · BROWSERTA',
+      text: 'HOLD · THE · PASS',
       style: bodyStyle(18, COLORS.gold),
     });
     subtitle.anchor.set(0.5);

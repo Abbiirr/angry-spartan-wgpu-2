@@ -17,8 +17,8 @@ Controls: **A/D** move · **Space** jump · **J** light attack · **K** heavy at
 **Left Ctrl** block · **Left Shift** charge · **Q** rage (when full) · **Esc** pause · **M** mute ·
 **↑/↓/Enter** menus.
 
-Clear every enemy to advance. Survive all three levels — The Hot Gates, Dusk March, and the
-Field of Immortals — to win.
+Clear every enemy to advance. Survive all 5 levels — The Hot Gates, Dusk March, the Field of
+Immortals, The Wrath Behind, and the Gates of Olympus — to win.
 
 ## Build & verify
 

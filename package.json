@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "check:static": "node scripts/check-static.mjs",
-    "verify": "npm run build && npm run check:static"
+    "check:visual": "node scripts/check-frames.mjs",
+    "verify": "npm run build && npm run check:static && npm run check:visual"
   },
   "dependencies": {
     "@pixi/sound": "6.0.1",

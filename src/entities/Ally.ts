@@ -106,7 +106,22 @@ export class Ally {
           h: 90,
         };
         for (const e of enemies) {
-          if (!e.dead && rectsOverlap(rect, e.body.rect)) e.takeDamage(this.damage);
+          if (!e.dead && rectsOverlap(rect, e.body.rect)) {
+            // Invariant: the rect check is the source of truth, but log if
+            // the enemy is outside the ally's nominal reach (catches a future
+            // refactor that might widen the rect without updating reach).
+            const dx = Math.abs(e.body.centerX - this.body.centerX);
+            if (dx > this.reach * 1.2) {
+              const inv = (window as unknown as {
+                __GAME__?: { services?: { invariants?: { record: (r: string, d: string) => void } } };
+              }).__GAME__?.services?.invariants;
+              inv?.record(
+                'ALLY-HIT-RANGE',
+                `Ally hit ${e.type} at dx=${dx | 0} (reach=${this.reach})`
+              );
+            }
+            e.takeDamage(this.damage);
+          }
         }
       }
       if (this.attackTime >= this.atkDur) {
@@ -118,6 +133,36 @@ export class Ally {
     this.body.integrate(dt, solids);
     this.view.position.set(Math.round(this.body.centerX), Math.round(this.body.bottom));
     this.pose(moving);
+    this.checkInvariants();
+  }
+
+  /**
+   * Runtime invariant: the ally sprite's visible bottom should be on the
+   * ground line (we tolerate a 6-px overlap so the feet "tuck into" the
+   * grass top). Records a violation if the sprite is floating or sunk.
+   *
+   * We reach the InvariantCollector through the `window.__GAME__` debug
+   * bridge (set up in main.ts) so we don't have to thread `services`
+   * into every entity constructor. This runs only in dev.
+   */
+  private checkInvariants(): void {
+    const w = window as unknown as {
+      __GAME__?: { services?: { invariants?: { record: (r: string, d: string) => void } } };
+    };
+    const invCol = w.__GAME__?.services?.invariants;
+    if (!invCol) return;
+    // The rig is a child of view at (0,0) but its internal pivot is the
+    // character rig's *visual* center. Approximate the rig's bottom
+    // as view.y + body height (84, matching the constructor).
+    const rigBottom = this.view.y + 84;
+    const groundY = this.body.bottom;
+    const delta = rigBottom - groundY;
+    if (Math.abs(delta) > 6) {
+      invCol.record(
+        'ALLY-GROUND-ANCHOR',
+        `${this.name} viewY=${this.view.y | 0} rigBottom=${rigBottom | 0} groundY=${groundY | 0} delta=${delta | 0}`
+      );
+    }
   }
 
   private startAttack(): void {
