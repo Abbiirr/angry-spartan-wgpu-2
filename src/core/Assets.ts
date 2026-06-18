@@ -4,21 +4,21 @@ import { assetUrl } from './util';
 // Image assets. Backgrounds + menu + pickup, the CC0 ansimuz parallax layers,
 // and the SPL character sprite sheets (sliced at runtime into animations).
 const IMAGES: Record<string, string> = {
-  morningBG: 'img/morningBG.jpeg',
-  dusk: 'img/DUSK.png',
-  menubg: 'img/menubg.png',
-  orb: 'img/red-orb.png',
+  morningBG: 'img/backgrounds/morningBG.jpeg',
+  dusk: 'img/backgrounds/DUSK.png',
+  menubg: 'img/backgrounds/menubg.png',
+  orb: 'img/items/red-orb.png',
   // Parallax (pixel art → nearest filtering)
-  pbg: 'img/parallax/parallax-mountain-bg.png',
-  pfar: 'img/parallax/parallax-mountain-montain-far.png',
-  pmount: 'img/parallax/parallax-mountain-mountains.png',
-  ptrees: 'img/parallax/parallax-mountain-trees.png',
-  pfg: 'img/parallax/parallax-mountain-foreground-trees.png',
+  pbg: 'img/backgrounds/parallax/parallax-mountain-bg.png',
+  pfar: 'img/backgrounds/parallax/parallax-mountain-montain-far.png',
+  pmount: 'img/backgrounds/parallax/parallax-mountain-mountains.png',
+  ptrees: 'img/backgrounds/parallax/parallax-mountain-trees.png',
+  pfg: 'img/backgrounds/parallax/parallax-mountain-foreground-trees.png',
   // Character sheets (smooth)
-  spartan: 'img/spartan.png',
-  archer: 'img/archer.png',
-  brute: 'img/brute.png',
-  immortal: 'img/immortal.png',
+  spartan: 'img/characters/spartan.png',
+  archer: 'img/characters/archer.png',
+  brute: 'img/characters/brute.png',
+  immortal: 'img/characters/immortal.png',
 };
 
 // Keys whose art is pixel-art and should use nearest-neighbour scaling.

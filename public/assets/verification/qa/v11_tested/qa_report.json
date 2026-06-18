@@ -1,0 +1,811 @@
+{
+  "strip_assets_tested_with_handoff_qa": [
+    "spartan",
+    "swordsman",
+    "shieldbearer",
+    "shade",
+    "ally",
+    "brasidas",
+    "archer",
+    "brute",
+    "immortal",
+    "wolf"
+  ],
+  "boss_grids_qc_only": [
+    "minotaur",
+    "cyclops",
+    "ares"
+  ],
+  "results": {
+    "spartan": {
+      "path": "public/assets/img/spartan.png",
+      "size": [
+        2037,
+        134
+      ],
+      "cell": [
+        97,
+        134
+      ],
+      "frames": 21,
+      "walk_scope": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hard_edge_semitransparent_pct": 0.0,
+      "hard_edge_pass": true,
+      "walk_stray_specks": 0,
+      "per_walk_frame_specks": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "scatter_pass": true,
+      "baseline_spread_px": 0,
+      "baseline_pass": true,
+      "walk_iou_info_only": [
+        0.7058,
+        0.6675,
+        0.7291,
+        0.7232
+      ],
+      "overall_pass": true
+    },
+    "swordsman": {
+      "path": "public/assets/img/swordsman.png",
+      "size": [
+        2037,
+        134
+      ],
+      "cell": [
+        97,
+        134
+      ],
+      "frames": 21,
+      "walk_scope": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hard_edge_semitransparent_pct": 0.0,
+      "hard_edge_pass": true,
+      "walk_stray_specks": 0,
+      "per_walk_frame_specks": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "scatter_pass": true,
+      "baseline_spread_px": 0,
+      "baseline_pass": true,
+      "walk_iou_info_only": [
+        0.867,
+        0.8761,
+        0.8778,
+        0.8628
+      ],
+      "overall_pass": true
+    },
+    "shieldbearer": {
+      "path": "public/assets/img/shieldbearer.png",
+      "size": [
+        2037,
+        134
+      ],
+      "cell": [
+        97,
+        134
+      ],
+      "frames": 21,
+      "walk_scope": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hard_edge_semitransparent_pct": 0.0,
+      "hard_edge_pass": true,
+      "walk_stray_specks": 0,
+      "per_walk_frame_specks": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "scatter_pass": true,
+      "baseline_spread_px": 0,
+      "baseline_pass": true,
+      "walk_iou_info_only": [
+        0.9395,
+        0.9521,
+        0.9521,
+        0.9395
+      ],
+      "overall_pass": true
+    },
+    "shade": {
+      "path": "public/assets/img/shade.png",
+      "size": [
+        2037,
+        134
+      ],
+      "cell": [
+        97,
+        134
+      ],
+      "frames": 21,
+      "walk_scope": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hard_edge_semitransparent_pct": 0.0,
+      "hard_edge_pass": true,
+      "walk_stray_specks": 0,
+      "per_walk_frame_specks": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "scatter_pass": true,
+      "baseline_spread_px": 1,
+      "baseline_pass": true,
+      "walk_iou_info_only": [
+        0.9371,
+        0.9363,
+        0.9363,
+        0.9371
+      ],
+      "overall_pass": true
+    },
+    "ally": {
+      "path": "public/assets/img/ally.png",
+      "size": [
+        2037,
+        134
+      ],
+      "cell": [
+        97,
+        134
+      ],
+      "frames": 21,
+      "walk_scope": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hard_edge_semitransparent_pct": 0.0,
+      "hard_edge_pass": true,
+      "walk_stray_specks": 0,
+      "per_walk_frame_specks": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "scatter_pass": true,
+      "baseline_spread_px": 0,
+      "baseline_pass": true,
+      "walk_iou_info_only": [
+        0.8627,
+        0.9553,
+        0.9523,
+        0.8573
+      ],
+      "overall_pass": true
+    },
+    "brasidas": {
+      "path": "public/assets/img/brasidas.png",
+      "size": [
+        2037,
+        134
+      ],
+      "cell": [
+        97,
+        134
+      ],
+      "frames": 21,
+      "walk_scope": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hard_edge_semitransparent_pct": 0.0,
+      "hard_edge_pass": true,
+      "walk_stray_specks": 0,
+      "per_walk_frame_specks": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "scatter_pass": true,
+      "baseline_spread_px": 0,
+      "baseline_pass": true,
+      "walk_iou_info_only": [
+        0.8694,
+        0.8652,
+        0.8702,
+        0.8645
+      ],
+      "overall_pass": true
+    },
+    "archer": {
+      "path": "public/assets/img/archer.png",
+      "size": [
+        485,
+        134
+      ],
+      "cell": [
+        97,
+        134
+      ],
+      "frames": 5,
+      "walk_scope": [
+        0,
+        1,
+        2
+      ],
+      "hard_edge_semitransparent_pct": 0.0,
+      "hard_edge_pass": true,
+      "walk_stray_specks": 0,
+      "per_walk_frame_specks": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "scatter_pass": true,
+      "baseline_spread_px": 0,
+      "baseline_pass": true,
+      "walk_iou_info_only": [
+        0.9593,
+        0.8157
+      ],
+      "overall_pass": true
+    },
+    "brute": {
+      "path": "public/assets/img/brute.png",
+      "size": [
+        960,
+        139
+      ],
+      "cell": [
+        160,
+        139
+      ],
+      "frames": 6,
+      "walk_scope": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hard_edge_semitransparent_pct": 0.0,
+      "hard_edge_pass": true,
+      "walk_stray_specks": 0,
+      "per_walk_frame_specks": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "scatter_pass": true,
+      "baseline_spread_px": 0,
+      "baseline_pass": true,
+      "walk_iou_info_only": [
+        0.993,
+        0.7473,
+        0.7895,
+        0.7752,
+        0.9907
+      ],
+      "overall_pass": true
+    },
+    "immortal": {
+      "path": "public/assets/img/immortal.png",
+      "size": [
+        760,
+        136
+      ],
+      "cell": [
+        190,
+        136
+      ],
+      "frames": 4,
+      "walk_scope": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hard_edge_semitransparent_pct": 0.0,
+      "hard_edge_pass": true,
+      "walk_stray_specks": 0,
+      "per_walk_frame_specks": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "scatter_pass": true,
+      "baseline_spread_px": 0,
+      "baseline_pass": true,
+      "walk_iou_info_only": [
+        1.0,
+        0.9041,
+        0.9041
+      ],
+      "overall_pass": true
+    },
+    "wolf": {
+      "path": "public/assets/img/wolf.png",
+      "size": [
+        3960,
+        140
+      ],
+      "cell": [
+        220,
+        140
+      ],
+      "frames": 18,
+      "walk_scope": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hard_edge_semitransparent_pct": 0.0,
+      "hard_edge_pass": true,
+      "walk_stray_specks": 0,
+      "per_walk_frame_specks": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "scatter_pass": true,
+      "baseline_spread_px": 0,
+      "baseline_pass": true,
+      "walk_iou_info_only": [
+        0.792,
+        0.7914,
+        0.7914,
+        0.8227,
+        0.8591
+      ],
+      "overall_pass": true
+    },
+    "minotaur": {
+      "path": "public/assets/img/minotaur.png",
+      "size": [
+        2640,
+        2000
+      ],
+      "cell": [
+        440,
+        400
+      ],
+      "grid": [
+        6,
+        5
+      ],
+      "frames": 30,
+      "hard_edge_semitransparent_pct": 0.0,
+      "hard_edge_pass": true,
+      "cell_baseline_spread_px": 0,
+      "cell_baseline_pass": true,
+      "grid_stray_specks": 0,
+      "grid_speck_pass": true,
+      "overall_pass": true
+    },
+    "cyclops": {
+      "path": "public/assets/img/cyclops.png",
+      "size": [
+        3120,
+        2400
+      ],
+      "cell": [
+        520,
+        480
+      ],
+      "grid": [
+        6,
+        5
+      ],
+      "frames": 30,
+      "hard_edge_semitransparent_pct": 0.0,
+      "hard_edge_pass": true,
+      "cell_baseline_spread_px": 0,
+      "cell_baseline_pass": true,
+      "grid_stray_specks": 0,
+      "grid_speck_pass": true,
+      "overall_pass": true
+    },
+    "ares": {
+      "path": "public/assets/img/ares.png",
+      "size": [
+        2400,
+        2100
+      ],
+      "cell": [
+        400,
+        420
+      ],
+      "grid": [
+        6,
+        5
+      ],
+      "frames": 30,
+      "hard_edge_semitransparent_pct": 0.0,
+      "hard_edge_pass": true,
+      "cell_baseline_spread_px": 0,
+      "cell_baseline_pass": true,
+      "grid_stray_specks": 0,
+      "grid_speck_pass": true,
+      "overall_pass": true
+    }
+  },
+  "repair_stats": {
+    "spartan": {
+      "frames": 21,
+      "removed_speck_pixels": 795,
+      "baseline_shifts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 1,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 1,
+        "12": 1,
+        "13": 0,
+        "14": 1,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 1,
+        "19": 1,
+        "20": 1
+      }
+    },
+    "swordsman": {
+      "frames": 21,
+      "removed_speck_pixels": 202,
+      "baseline_shifts": {
+        "0": 3,
+        "1": 3,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 3,
+        "6": 3,
+        "7": 0,
+        "8": 16,
+        "9": 16,
+        "10": 0,
+        "11": 16,
+        "12": 4,
+        "13": 4,
+        "14": 3,
+        "15": 4,
+        "16": 0,
+        "17": 0,
+        "18": 4,
+        "19": 4,
+        "20": 0
+      }
+    },
+    "shieldbearer": {
+      "frames": 21,
+      "removed_speck_pixels": 0,
+      "baseline_shifts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 4,
+        "9": 4,
+        "10": 0,
+        "11": 4,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0,
+        "20": 0
+      }
+    },
+    "shade": {
+      "frames": 21,
+      "removed_speck_pixels": 16,
+      "baseline_shifts": {
+        "0": 8,
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 2,
+        "8": 8,
+        "9": 8,
+        "10": 2,
+        "11": 8,
+        "12": 8,
+        "13": 8,
+        "14": 8,
+        "15": 8,
+        "16": 2,
+        "17": 2,
+        "18": 8,
+        "19": 8,
+        "20": 2
+      }
+    },
+    "ally": {
+      "frames": 21,
+      "removed_speck_pixels": 42,
+      "baseline_shifts": {
+        "0": 1,
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 1,
+        "5": 0,
+        "6": 1,
+        "7": 0,
+        "8": 11,
+        "9": 11,
+        "10": 0,
+        "11": 11,
+        "12": 1,
+        "13": 1,
+        "14": 1,
+        "15": 1,
+        "16": 0,
+        "17": 0,
+        "18": 1,
+        "19": 1,
+        "20": 0
+      }
+    },
+    "brasidas": {
+      "frames": 21,
+      "removed_speck_pixels": 43,
+      "baseline_shifts": {
+        "0": 1,
+        "1": 0,
+        "2": 1,
+        "3": 2,
+        "4": 1,
+        "5": 0,
+        "6": 1,
+        "7": 0,
+        "8": 13,
+        "9": 13,
+        "10": 0,
+        "11": 13,
+        "12": 2,
+        "13": 2,
+        "14": 1,
+        "15": 2,
+        "16": 0,
+        "17": 0,
+        "18": 2,
+        "19": 2,
+        "20": 0
+      }
+    },
+    "archer": {
+      "frames": 5,
+      "removed_speck_pixels": 88,
+      "baseline_shifts": {
+        "0": 4,
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4
+      }
+    },
+    "brute": {
+      "frames": 6,
+      "removed_speck_pixels": 0,
+      "baseline_shifts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "immortal": {
+      "frames": 4,
+      "removed_speck_pixels": 1,
+      "baseline_shifts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      }
+    },
+    "wolf": {
+      "frames": 18,
+      "removed_speck_pixels": 0,
+      "baseline_shifts": {
+        "0": 8,
+        "1": 10,
+        "2": 8,
+        "3": 10,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 10,
+        "8": 10,
+        "9": 10,
+        "10": 8,
+        "11": 8,
+        "12": 8,
+        "13": 10,
+        "14": 8,
+        "15": 10,
+        "16": 8,
+        "17": 8
+      }
+    },
+    "minotaur": {
+      "frames": 30,
+      "removed_speck_pixels": 0,
+      "baseline_shifts": {
+        "0": 4,
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "11": 4,
+        "12": 4,
+        "13": 4,
+        "14": 4,
+        "15": 4,
+        "16": 4,
+        "17": 4,
+        "18": 4,
+        "19": 4,
+        "20": 4,
+        "21": 4,
+        "22": 4,
+        "23": 4,
+        "24": 4,
+        "25": 4,
+        "26": 4,
+        "27": 4,
+        "28": 4,
+        "29": 4
+      }
+    },
+    "cyclops": {
+      "frames": 30,
+      "removed_speck_pixels": 0,
+      "baseline_shifts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 4,
+        "15": 4,
+        "16": 4,
+        "17": 4,
+        "18": 4,
+        "19": 4,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0,
+        "24": 0,
+        "25": 0,
+        "26": 0,
+        "27": 0,
+        "28": 0,
+        "29": 0
+      }
+    },
+    "ares": {
+      "frames": 30,
+      "removed_speck_pixels": 960,
+      "baseline_shifts": {
+        "0": 8,
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 8,
+        "9": 8,
+        "10": 8,
+        "11": 8,
+        "12": 8,
+        "13": 8,
+        "14": 8,
+        "15": 8,
+        "16": 8,
+        "17": 8,
+        "18": 8,
+        "19": 8,
+        "20": 8,
+        "21": 8,
+        "22": 8,
+        "23": 8,
+        "24": 8,
+        "25": 8,
+        "26": 8,
+        "27": 8,
+        "28": 8,
+        "29": 8
+      }
+    }
+  },
+  "notes": [
+    "Drop-in assets are single-row strips matching current engine dimensions.",
+    "Bosses remain grids and need grid-aware SpriteCharacter support / SPRITE_DEFS entries.",
+    "IoU is included as info only; not used as pass/fail."
+  ]
+}

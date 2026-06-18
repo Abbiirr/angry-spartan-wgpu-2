@@ -49,7 +49,8 @@ export class Ally {
 
     const tag = new Text({ text: name, style: bodyStyle(13, 0xbfe0ff) });
     tag.anchor.set(0.5, 1);
-    tag.position.set(0, -112);
+    // Sit just above the head (collision body is 84 tall), not high in open sky.
+    tag.position.set(0, -98);
     this.view.addChild(tag);
   }
 

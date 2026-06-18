@@ -20,6 +20,18 @@ made temporarily invincible so the frame could be framed cleanly.
 Checked and **ruled out**: the Cyclops boss "floating" — at rest it's grounded
 (`bodyBottom = groundY`); the airborne frame was its *pound* leap attack.
 
+## Resolution (all four fixed — 2026-06-17)
+
+| Issue | Fix |
+|-------|-----|
+| Pixelated/blurry UI | `src/core/App.ts` now sizes the render buffer to the **on-screen pixel density** (`targetResolution()` = display scale × DPR, capped at 3) instead of a fixed 910×512 buffer that was CSS-upscaled. Vector titles/menus render crisp; re-applied on resize. |
+| HP bars / ally label float detached | `src/entities/enemies/Enemy.ts` anchors the bar to the **collision-body top** (`-s.height-12`, ≈ the head) instead of the padded rig `visualHeight`; the bar is now a `Container` (also removing a `Graphics.addChild` Pixi-v8 deprecation), and **bosses hide the floating bar** in favour of the dedicated boss bar. Ally tag moved to `-98` in `src/entities/Ally.ts`. |
+| "Morning" looks like night | `src/ui/LevelBackground.ts` gives morning a synthesized **dawn gradient sky + sun + green-tinted foliage** and skips the native moon-sky `pbg` plate (kept for dusk only) — morning and dusk now read as clearly different times of day. |
+| Player & enemies look alike | `src/entities/Player.ts` adds a persistent **gold chevron above the head + under-foot glow** so the player stays readable in a crowded melee. |
+
+Verified in-browser (Playwright harness `scripts/playtest.mjs`): full 5-level campaign
+plays through to Victory with **zero console errors**; see updated screenshots.
+
 ## Gallery — every screen, enemy & character (`gallery/`)
 
 | # | File | What it shows |

@@ -1,0 +1,111 @@
+{
+  "version": "v14",
+  "canonical_assets_source": "angry_spartan_assets_v11_tested_handoff.zip",
+  "note": "First batch upload contained GIF/previews and review only, not production PNGs. Therefore canonical production assets are the latest tested v11 production PNGs included here. v14 specs define how to generate the better first-batch production PNGs.",
+  "assets": [
+    {
+      "file": "public/assets/img/ally.png",
+      "width": 2037,
+      "height": 134,
+      "opaque_pixels": 75846,
+      "semi_alpha_pixels": 0,
+      "status": "strip-compatible"
+    },
+    {
+      "file": "public/assets/img/archer.png",
+      "width": 485,
+      "height": 134,
+      "opaque_pixels": 15830,
+      "semi_alpha_pixels": 0,
+      "status": "strip-compatible"
+    },
+    {
+      "file": "public/assets/img/ares.png",
+      "width": 2400,
+      "height": 2100,
+      "opaque_pixels": 1037040,
+      "semi_alpha_pixels": 0,
+      "status": "boss-grid-not-drop-in"
+    },
+    {
+      "file": "public/assets/img/brasidas.png",
+      "width": 2037,
+      "height": 134,
+      "opaque_pixels": 79257,
+      "semi_alpha_pixels": 0,
+      "status": "strip-compatible"
+    },
+    {
+      "file": "public/assets/img/brute.png",
+      "width": 960,
+      "height": 139,
+      "opaque_pixels": 48909,
+      "semi_alpha_pixels": 0,
+      "status": "strip-compatible"
+    },
+    {
+      "file": "public/assets/img/cyclops.png",
+      "width": 3120,
+      "height": 2400,
+      "opaque_pixels": 1429328,
+      "semi_alpha_pixels": 0,
+      "status": "boss-grid-not-drop-in"
+    },
+    {
+      "file": "public/assets/img/immortal.png",
+      "width": 760,
+      "height": 136,
+      "opaque_pixels": 26822,
+      "semi_alpha_pixels": 0,
+      "status": "strip-compatible"
+    },
+    {
+      "file": "public/assets/img/minotaur.png",
+      "width": 2640,
+      "height": 2000,
+      "opaque_pixels": 896544,
+      "semi_alpha_pixels": 0,
+      "status": "boss-grid-not-drop-in"
+    },
+    {
+      "file": "public/assets/img/shade.png",
+      "width": 2037,
+      "height": 134,
+      "opaque_pixels": 61749,
+      "semi_alpha_pixels": 0,
+      "status": "strip-compatible"
+    },
+    {
+      "file": "public/assets/img/shieldbearer.png",
+      "width": 2037,
+      "height": 134,
+      "opaque_pixels": 81520,
+      "semi_alpha_pixels": 0,
+      "status": "strip-compatible"
+    },
+    {
+      "file": "public/assets/img/spartan.png",
+      "width": 2037,
+      "height": 134,
+      "opaque_pixels": 53579,
+      "semi_alpha_pixels": 0,
+      "status": "strip-compatible"
+    },
+    {
+      "file": "public/assets/img/swordsman.png",
+      "width": 2037,
+      "height": 134,
+      "opaque_pixels": 59844,
+      "semi_alpha_pixels": 0,
+      "status": "strip-compatible"
+    },
+    {
+      "file": "public/assets/img/wolf.png",
+      "width": 3960,
+      "height": 140,
+      "opaque_pixels": 116536,
+      "semi_alpha_pixels": 0,
+      "status": "strip-compatible"
+    }
+  ]
+}

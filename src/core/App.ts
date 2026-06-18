@@ -15,14 +15,13 @@ export class App {
   }
 
   async init(mountSelector = '#game'): Promise<void> {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     await this.pixi.init({
       preference: 'webgpu', // WebGPU-first; Pixi falls back to WebGL automatically
       width: VIEW.width,
       height: VIEW.height,
       backgroundColor: 0x0a0a0c,
       antialias: true,
-      resolution: dpr,
+      resolution: this.targetResolution(),
       autoDensity: true,
       powerPreference: 'high-performance',
     });
@@ -35,6 +34,17 @@ export class App {
     this.fit();
   }
 
+  /**
+   * Backing-buffer resolution that matches the *displayed* pixel density, so vector
+   * UI and text render crisp instead of being bilinear-upscaled from a fixed 910×512
+   * buffer (fixes the blurry/pixelated menu). Capped to bound GPU cost on huge screens.
+   */
+  private targetResolution(): number {
+    const dpr = window.devicePixelRatio || 1;
+    const scale = Math.min(window.innerWidth / VIEW.width, window.innerHeight / VIEW.height);
+    return Math.min(Math.max(scale, 1) * dpr, 3);
+  }
+
   /** Scale the canvas (CSS) to fit the viewport while keeping the 910×512 aspect. */
   private fit(): void {
     const winW = window.innerWidth;
@@ -42,6 +52,14 @@ export class App {
     const scale = Math.min(winW / VIEW.width, winH / VIEW.height);
     const cssW = Math.round(VIEW.width * scale);
     const cssH = Math.round(VIEW.height * scale);
+
+    // Keep the render buffer at the on-screen density (re-render text crisp on resize).
+    const res = this.targetResolution();
+    if (Math.abs(this.pixi.renderer.resolution - res) > 0.01) {
+      this.pixi.renderer.resolution = res;
+      this.pixi.renderer.resize(VIEW.width, VIEW.height);
+    }
+
     const canvas = this.pixi.canvas;
     canvas.style.width = `${cssW}px`;
     canvas.style.height = `${cssH}px`;

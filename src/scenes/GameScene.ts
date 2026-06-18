@@ -514,7 +514,11 @@ export class GameScene extends Scene {
 
   /** Dev-only: teleport the player (skip across the level for testing). */
   devTeleport(x: number): void {
+    if (!Number.isFinite(x)) return;
     this.player.body.x = x;
+    this.player.body.y = this.level.groundY - this.player.body.h; // land on the ground band
+    this.player.body.vx = 0;
+    this.player.body.vy = 0;
   }
 
   /** Dev-only test hooks. */

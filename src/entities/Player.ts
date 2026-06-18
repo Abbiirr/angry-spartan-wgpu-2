@@ -1,4 +1,4 @@
-import { Container } from 'pixi.js';
+import { Container, Graphics } from 'pixi.js';
 import { Body } from '../physics/Body';
 import type { Rect } from '../physics/AABB';
 import { CharacterRig, type PoseState, type PoseInput } from './CharacterRig';
@@ -22,6 +22,7 @@ export class Player {
   readonly body: Body;
   readonly view = new Container();
   private rig: AnimatedChar;
+  private chevron!: Graphics;
 
   health: number = PLAYER.maxHealth;
   readonly maxHealth: number = PLAYER.maxHealth;
@@ -63,7 +64,25 @@ export class Player {
           cape: 0x8c1c24,
           crest: COLORS.gold,
         });
+
+    // Persistent friend/foe tell so the player stays readable in a busy melee:
+    // a soft gold glow under the feet (behind the rig)…
+    const glow = new Graphics().ellipse(0, -3, 24, 8).fill({ color: COLORS.goldBright, alpha: 0.3 });
+    this.view.addChild(glow);
     this.view.addChild(this.rig);
+
+    // …and a gold chevron hovering above the head.
+    this.chevron = new Graphics()
+      .moveTo(-8, -7)
+      .lineTo(0, 3)
+      .lineTo(8, -7)
+      .stroke({ color: 0x1a1206, width: 5, cap: 'round', join: 'round' })
+      .moveTo(-8, -7)
+      .lineTo(0, 3)
+      .lineTo(8, -7)
+      .stroke({ color: COLORS.goldBright, width: 3, cap: 'round', join: 'round' });
+    this.chevron.position.set(0, -PLAYER.height - 18);
+    this.view.addChild(this.chevron);
   }
 
   get attacking(): boolean {
@@ -81,6 +100,7 @@ export class Player {
       this.body.vx = 0;
       this.body.integrate(dt, solids);
       this.rig.rotation = clamp(this.deathTimer * 2.2, 0, Math.PI / 2) * this.facing * -1;
+      this.chevron.visible = false;
       this.syncView();
       this.poseRig('dead');
       return;
@@ -169,6 +189,7 @@ export class Player {
     this.syncView();
     this.poseRig(this.currentState(dir !== 0));
     this.applyTint();
+    this.chevron.position.y = -PLAYER.height - 18 + Math.sin(this.animTime * 3) * 2;
   }
 
   private currentState(moving: boolean): PoseState {

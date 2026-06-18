@@ -16,6 +16,7 @@ dist/
 npm-debug.log*
 
 # Playtest artifacts (Playwright screenshots / logs)
+.playtest/
 shots/
 .playwright-mcp/
 /*.png

@@ -62,6 +62,7 @@ export class Enemy {
   facing: 1 | -1 = -1;
 
   private rig: AnimatedChar;
+  private hpBar: Container;
   private hpBarBg: Graphics;
   private hpBarFill: Graphics;
   private readonly visualHeight: number;
@@ -146,18 +147,20 @@ export class Enemy {
     }
     this.view.addChild(this.rig);
 
-    // Floating health bar.
+    // Floating health bar — anchored just above the collision body (≈ the head),
+    // not the full rig visualHeight (whose transparent sprite padding made it float).
     const barW = Math.max(34, s.width);
-    const barY = -this.visualHeight - 14;
+    const barY = -s.height - 12;
     this.barW = barW;
     this.barY = barY;
+    this.hpBar = new Container();
     this.hpBarBg = new Graphics()
       .roundRect(-barW / 2 - 1, barY - 1, barW + 2, 6, 2)
       .fill({ color: 0x000000, alpha: 0.6 });
     this.hpBarFill = new Graphics();
-    this.hpBarBg.addChild(this.hpBarFill);
-    this.view.addChild(this.hpBarBg);
-    this.hpBarBg.visible = false;
+    this.hpBar.addChild(this.hpBarBg, this.hpBarFill);
+    this.view.addChild(this.hpBar);
+    this.hpBar.visible = false;
 
     this.syncView();
     this.redrawHpBar();
@@ -181,7 +184,7 @@ export class Enemy {
       this.body.integrate(dt, solids);
       this.rig.rotation = clamp(this.deathTimer * 2, 0, Math.PI / 2) * -this.facing;
       this.rig.alpha = clamp(1 - (this.deathTimer - 0.6) / 0.6, 0, 1);
-      this.hpBarBg.visible = false;
+      this.hpBar.visible = false;
       this.poseRig('dead');
       this.syncView();
       if (this.deathTimer > 1.1) this.removable = true;
@@ -279,8 +282,8 @@ export class Enemy {
     // Detect "tried to move but blocked" for the jump AI (used next frame).
     this.wasBlocked = moving && Math.abs(this.body.x - beforeX) < 0.6;
 
-    // visuals
-    this.hpBarBg.visible = this.activated;
+    // visuals — bosses use the dedicated bottom-screen boss bar, not a floating one.
+    this.hpBar.visible = this.activated && !this.isBoss;
     this.redrawHpBar();
     this.syncView();
     this.poseRig(this.currentState(moving));
